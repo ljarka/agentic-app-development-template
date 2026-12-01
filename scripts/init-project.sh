@@ -72,6 +72,22 @@ settings_content = re.sub(
 )
 with open(settings_path, "w", encoding="utf-8") as f:
     f.write(settings_content)
+
+serena_path = ".serena/project.yml"
+try:
+    with open(serena_path, "r", encoding="utf-8") as f:
+        serena_content = f.read()
+    serena_content = re.sub(
+        r'^project_name:\s*".*?"',
+        f'project_name: "{slug}"',
+        serena_content,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    with open(serena_path, "w", encoding="utf-8") as f:
+        f.write(serena_content)
+except FileNotFoundError:
+    pass
 PY
 
 # 5. Import order depends on the package name: reformat.

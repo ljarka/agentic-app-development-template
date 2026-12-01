@@ -89,3 +89,5 @@ table below says.
 - JDK 21, Android SDK (compileSdk 37, targetSdk 35, minSdk 26: `build-logic/src/main/kotlin/AppSdk.kt`).
 - Versions only in `gradle/libs.versions.toml`. Package/namespace from `project.basePackage` (`gradle.properties`).
 - Maestro for device flows (`maestro/`).
+- Code intelligence: MCP `serena` (`.serena/project.yml`, `kotlin`) — prefer symbol lookup,
+  references and symbol-level edits over grep/full-file reads.
